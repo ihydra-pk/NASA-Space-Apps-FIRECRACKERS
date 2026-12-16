@@ -2,12 +2,19 @@
 
 How to start the server that serves the web page and answers questions from the NASA documents. Commands are for macOS and Linux, run from the repository root.
 
+To run the Qwen3 embedding model on your own machine instead of the gateway, see [QWEN_LOCAL_GUIDE.md](QWEN_LOCAL_GUIDE.md). To ask from the command line without the server:
+
+```bash
+python -m src.explore "What causes cool flame extinction in microgravity?" \
+  --vector-database data/vectorstore/firelens.sqlite3 \
+  --collection firelens-qwen3-embedding-4b
+```
+
 ## 1. One-time setup
 
 ```bash
 git clone https://github.com/ihydra-pk/NASA-Space-Apps-FIRECRACKERS.git
 cd NASA-Space-Apps-FIRECRACKERS
-git checkout SI_Dashboard_Ravish
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -77,7 +84,7 @@ The second command returns JSON with `"status": "grounded"` (or `"partial"` when
 | Answers only ever cite FLEX documents                                      | `data/vectorstore/firelens.sqlite3` is missing, so the server fell back to the small FLEX-only index. Do step 2 and restart.                                 |
 | `address already in use`                                                   | Another server is on port 8000. Stop it, or start with `--port 8080`.                                                                                        |
 | `No module named fastapi`                                                  | The virtual environment is not active, or step 1 was skipped.                                                                                                |
-| "Insufficient evidence" for a question the documents should cover          | Check you have pulled the latest `SI_Dashboard_Ravish` and restarted the server. Add the question to `src/evaluation/questions.jsonl` with the page that answers it, and run the benchmark (below) to see whether that page is retrieved. |
+| "Insufficient evidence" for a question the documents should cover          | Check you have pulled the latest `main` and restarted the server. Add the question to `src/evaluation/questions.jsonl` with the page that answers it, and run the benchmark (below) to see whether that page is retrieved. |
 
 ## Optional settings
 

@@ -33,7 +33,6 @@ From a terminal (use the WSL/Linux shell if you are on Windows):
 ```bash
 git clone https://github.com/ihydra-pk/NASA-Space-Apps-FIRECRACKERS.git
 cd NASA-Space-Apps-FIRECRACKERS
-git checkout SI_Dashboard_Ravish
 
 python3 -m venv .venv
 source .venv/bin/activate

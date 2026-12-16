@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-FireLens ("Flame in Freefall", NASA Space Apps): a retrieval-and-evidence backend over NASA microgravity combustion data from the Physical Sciences Informatics (PSI) repository. It answers questions from NASA documents with validated citations and matches user-selected test conditions against structured experiment records. `index.html` is a single-file front-end served by the FastAPI app in `src/api`; `Instructions.txt` is a pasted chat transcript containing a fictional-data React prototype, not project instructions.
+FireLens ("Flame in Freefall", NASA Space Apps): a retrieval-and-evidence backend over NASA microgravity combustion data from the Physical Sciences Informatics (PSI) repository. It answers questions from NASA documents with validated citations and matches user-selected test conditions against structured experiment records. `index.html` is a single-file front-end served by the FastAPI app in `src/api`.
 
 ## Commands
 
